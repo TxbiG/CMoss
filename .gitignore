@@ -1,3 +1,83 @@
-.vs
-.vscode
+# ==========================================
+# Compiled Object Files & Dependencies
+# ==========================================
+*.o
+*.obj
+*.lo
+*.slo
+*.d
+*.dep
+
+# ==========================================
+# Static & Shared Libraries
+# ==========================================
+*.a
+*.la
+*.lai
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exp
+
+# ==========================================
+# Executables & Debug Symbols
+# ==========================================
+*.exe
+*.out
+*.app
+*.elf
+*.ko
+*.ilk
+*.map
+*.pdb
+*.dSYM/
+*.su
+*.idb
+*.gch
+*.pch
+
+# ==========================================
+# Build Directories & Systems (CMake, Make, Meson, Ninja)
+# ==========================================
 build/build
+build-debug/
+build-release/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+.ninja_deps
+.ninja_log
+meson-info/
+meson-logs/
+meson-private/
+
+# Note: Only uncomment 'Makefile' if you generate it via CMake/Autotools.
+# Keep it commented out if you write your Makefile by hand!
+# Makefile
+
+# ==========================================
+# Profiling & Code Coverage (gcov / lcov / Valgrind)
+# ==========================================
+*.gcno
+*.gcda
+*.gcov
+gmon.out
+callgrind.out.*
+cachegrind.out.*
+
+# ==========================================
+# IDEs, Language Servers & OS
+# ==========================================
+.vscode/
+.idea/
+.cache/
+.clangd/
+*.swp
+*~
+.DS_Store
+Thumbs.db
