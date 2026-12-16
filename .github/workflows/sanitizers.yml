@@ -1,0 +1,23 @@
+name: CMoss Sanitizers
+on: [push, pull_request]
+
+jobs:
+  sanitizers:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - name: ASan-UBSan
+            flag: -DCMOSS_SANITIZE_ADDR=ON
+          - name: TSan
+            flag: -DCMOSS_SANITIZE_THREAD=ON
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure & Build (${{ matrix.name }})
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Debug ${{ matrix.flag }} && cmake --build build -j
+      - name: Run Tests
+        env:
+          ASAN_OPTIONS: detect_leaks=1
+          UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
+          TSAN_OPTIONS: halt_on_error=1
+        run: ctest --test-dir build --output-on-failure
